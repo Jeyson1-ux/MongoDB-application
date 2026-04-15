@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Albums</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Albums</h1>
+    <table id="albums-table" border="1">
+        <tr>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Year</th>
+        </tr>
+    </table>
+
+    <script>
+        fetch('api/albums')
+            .then(res => res.json())
+            .then(data => {
+                const table = document.getElementById('albums-table');
+                data.forEach(album => { //forEach = shortly a method that allows us to iterate over an array and perform a function on each element in the array.
+                    const row = table.insertRow();
+                    row.innerHTML = `<td>${album.title}</td><td>${album.artist}</td><td>${album.year}</td>`; //innerHTML = a property that allows us to set the HTML content of an element. 
+                    // In this case, we are setting the HTML content of the row to be the title, artist, and year of the album.
+
+                });
+            });
+    </script>
+</body>
+</html>
